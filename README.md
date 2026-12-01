@@ -8,6 +8,8 @@
 
 Live demo: https://teum-kappa.vercel.app
 
+**틈 lite** (`lite/`, after the 2nd mentoring): 자소서 피드백 with an LLM panel plus 현직자 멘토링. Live demo: https://teum-lite.vercel.app
+
 Built as a PoC for an AI Capstone team project at Sungkyunkwan University.
 
 ## How it works
@@ -68,3 +70,4 @@ python3 shared/a11y.py --base http://127.0.0.1:8841/
 | `shared/activities.js` | hand-checked listings |
 | `shared/feed.js` | generated scraped listings |
 | `shared/tell-engine.js` | AI-writing style signals |
+| `lite/` | 틈 lite: 자소서 피드백 + 현직자 멘토링 (Groq LLM via `lite/api/ai.js`) |

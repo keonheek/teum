@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>틈 | 자소서 피드백과 현직자 멘토링</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <a class="brand" href="#write" aria-label="틈 처음으로">
+      <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true">
+        <g fill="#DCD8D0"><rect x="2" y="2" width="11" height="11" rx="2"/><rect x="14.5" y="2" width="11" height="11" rx="2"/><rect x="27" y="2" width="11" height="11" rx="2"/><rect x="2" y="14.5" width="11" height="11" rx="2"/><rect x="27" y="14.5" width="11" height="11" rx="2"/><rect x="2" y="27" width="11" height="11" rx="2"/><rect x="14.5" y="27" width="11" height="11" rx="2"/><rect x="27" y="27" width="11" height="11" rx="2"/></g>
+        <rect x="14.5" y="14.5" width="11" height="11" rx="2" fill="#1F3B6E"/>
+      </svg>
+      <b>틈</b>
+    </a>
+    <nav class="tabs" aria-label="서비스">
+      <a href="#write" data-tab="write">자소서 피드백</a>
+      <a href="#mentor" data-tab="mentor">현직자 멘토링</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- 서비스 1: 자소서 피드백 (메인) -->
+  <section id="view-write" class="view">
+    <div class="head">
+      <h1>문항을 넣으면, 세 명의 평가자가 먼저 읽어 봅니다</h1>
+      <p>인사담당자, 직무 현직자, 팀장의 눈으로 점수와 고칠 점을 받고, 내 경험으로 다시 쓴 초안까지 받습니다</p>
+    </div>
+
+    <div class="compose">
+      <form id="write-form" class="sheet" autocomplete="off">
+        <div class="row3">
+          <label class="f"><span>지원 회사</span><input id="w-company" placeholder="예: CJ제일제당"></label>
+          <label class="f"><span>직무</span><input id="w-job" placeholder="예: 국내영업"></label>
+          <label class="f narrow"><span>글자 수</span><input id="w-limit" type="number" min="200" max="2000" step="50" value="800"></label>
+        </div>
+        <label class="f"><span>자소서 문항</span><textarea id="w-question" rows="2" required placeholder="지원서 포털의 문항을 그대로 붙여넣으세요"></textarea></label>
+        <div class="samples" id="samples"></div>
+        <label class="f"><span>내 초안 <em>없어도 됩니다</em></span><textarea id="w-draft" rows="7" placeholder="써 둔 답이 있으면 붙여넣으세요. 비워 두면 내 경험으로 새로 씁니다"></textarea></label>
+        <div class="count" id="w-count"></div>
+        <div class="act">
+          <button class="btn primary" type="submit" id="w-run">평가 받기</button>
+          <span class="hint" id="w-status" role="status"></span>
+        </div>
+      </form>
+
+      <aside class="exps">
+        <div class="exps-h"><h2>내 경험</h2><button class="btn ghost sm" type="button" id="exp-add">경험 추가</button></div>
+        <p class="sub">평가자는 이 목록에서 문항에 맞는 경험을 고릅니다</p>
+        <ul id="exp-list"></ul>
+      </aside>
+    </div>
+
+    <div id="result" class="result" hidden></div>
+  </section>
+
+  <!-- 서비스 2: 현직자 멘토링 -->
+  <section id="view-mentor" class="view" hidden>
+    <div class="head split">
+      <div>
+        <h1>현직자 1시간을, 같은 회사 지원자끼리 나눠 삽니다</h1>
+        <p>자소서로 신청하면 현직자가 직접 읽고 참가자를 고릅니다. 선정된 사람만 결제합니다</p>
+      </div>
+      <div class="role" role="group" aria-label="보기">
+        <button type="button" data-role="student" aria-pressed="true">취준생으로 보기</button>
+        <button type="button" data-role="mentor" aria-pressed="false">현직자로 보기</button>
+      </div>
+    </div>
+
+    <div id="m-student">
+      <ol class="steps">
+        <li><b>자소서로 신청</b><span>가고 싶은 회사와 직무의 세션을 골라 문항과 답을 보냅니다</span></li>
+        <li><b>현직자가 선정</b><span>현직자가 신청서를 읽고 정원만큼 함께할 사람을 고릅니다</span></li>
+        <li><b>선정되면 결제</b><span>1인 3만 원 안팎. 소그룹 1시간 동안 자소서와 회사 이야기를 나눕니다</span></li>
+      </ol>
+      <div class="bar">
+        <input id="m-search" type="search" placeholder="회사나 직무로 찾기" aria-label="세션 검색">
+      </div>
+      <div id="m-sessions"></div>
+      <h2 class="h2">내 신청</h2>
+      <div id="m-mine"></div>
+    </div>
+
+    <div id="m-mentor" hidden>
+      <div class="bar">
+        <h2 class="h2 flush">내 세션</h2>
+        <button class="btn ghost sm" type="button" id="s-new">세션 열기</button>
+      </div>
+      <div id="m-own"></div>
+      <div id="m-screen"></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p>AI 평가와 요약은 Groq 무료 등급의 gpt-oss-120b가 만듭니다(사용량이 몰리면 gpt-oss-20b). 화면마다 이번 요청의 토큰 수와 유료 전환 시 비용을 함께 적습니다</p>
+  <p>활동 공고는 실제 모집 공고(링커리어, 위비티, 씽굿, 올콘)입니다. 경험, 세션, 현직자, 지원자는 예시이며 이 브라우저에만 저장됩니다 <button class="linkbtn" type="button" id="reset">예시로 되돌리기</button></p>
+</footer>
+
+<dialog id="exp-dialog" class="dlg">
+  <form method="dialog" id="exp-form">
+    <h2 id="exp-dh">경험 추가</h2>
+    <label class="f"><span>경험 이름</span><input name="title" required placeholder="예: 학회 홍보 채널 개편"></label>
+    <label class="f"><span>상황과 문제</span><textarea name="situation" rows="3" required placeholder="어떤 상황이었고 무엇이 문제였나요"></textarea></label>
+    <label class="f"><span>내가 한 일</span><textarea name="action" rows="4" required placeholder="한 줄에 하나씩. 누구와 어떻게 이야기했는지도 적어 주세요"></textarea></label>
+    <label class="f"><span>결과</span><textarea name="result" rows="2" placeholder="가능하면 숫자로"></textarea></label>
+    <div class="dlg-act">
+      <button class="btn ghost danger" value="delete" type="submit" id="exp-del" hidden>삭제</button>
+      <span class="grow"></span>
+      <button class="btn ghost" value="cancel" type="submit" formnovalidate>취소</button>
+      <button class="btn primary" value="save" type="submit">저장</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="apply-dialog" class="dlg">
+  <form method="dialog" id="apply-form">
+    <h2 id="ap-h">세션 신청</h2>
+    <p class="sub" id="ap-sub"></p>
+    <label class="f"><span>자소서 문항</span><input name="question" required></label>
+    <label class="f"><span>내 답변</span><textarea name="answer" rows="8" required></textarea></label>
+    <label class="f"><span>현직자에게 가장 묻고 싶은 것</span><input name="ask" required placeholder="예: 영업 직무에서 숫자 경험을 어떻게 보여줘야 할까요?"></label>
+    <p class="fine">신청은 무료입니다. 현직자가 선정하면 결제 안내를 받습니다</p>
+    <div class="dlg-act">
+      <span class="grow"></span>
+      <button class="btn ghost" value="cancel" type="submit" formnovalidate>취소</button>
+      <button class="btn primary" value="apply" type="submit">신청하기</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="session-dialog" class="dlg">
+  <form method="dialog" id="session-form">
+    <h2>세션 열기</h2>
+    <div class="row2">
+      <label class="f"><span>회사</span><input name="company" required placeholder="예: CJ제일제당"></label>
+      <label class="f"><span>직무</span><input name="job" required placeholder="예: 국내영업"></label>
+    </div>
+    <div class="row2">
+      <label class="f"><span>일시</span><input name="when" type="datetime-local" required></label>
+      <label class="f"><span>장소</span><input name="place" value="온라인(Zoom)" required></label>
+    </div>
+    <div class="row2">
+      <label class="f"><span>정원</span><input name="cap" type="number" min="2" max="30" value="10" required></label>
+      <label class="f"><span>1인 참가비(원)</span><input name="price" type="number" min="0" step="1000" value="30000" required></label>
+    </div>
+    <p class="fine" id="sd-total"></p>
+    <div class="dlg-act">
+      <span class="grow"></span>
+      <button class="btn ghost" value="cancel" type="submit" formnovalidate>취소</button>
+      <button class="btn primary" value="open" type="submit">세션 열기</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="read-dialog" class="dlg">
+  <form method="dialog">
+    <h2 id="rd-h"></h2>
+    <p class="sub" id="rd-q"></p>
+    <div class="readbody" id="rd-a"></div>
+    <p class="fine" id="rd-ask"></p>
+    <div class="dlg-act"><span class="grow"></span><button class="btn primary" value="close" type="submit">닫기</button></div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="feed.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
